@@ -81,7 +81,7 @@ export function Bookmark() {
       >
         <path
           className="wide"
-          d="M0 -1C0 90 207 17 207 118S173 215 190 309 216 430 216 530"
+          d="M0 -1C0 96 -135 39 -135 156S-135 370 -135 530"
           pathLength="1"
         />
         <path

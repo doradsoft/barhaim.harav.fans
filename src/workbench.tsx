@@ -1,6 +1,4 @@
-import { useId, useEffect, useRef, useState } from "react";
-import { X, ZoomIn } from "lucide-react";
-
+import { useId } from "react";
 import { Depths, depthsDescription } from "./depths";
 
 function Volume({
@@ -74,59 +72,9 @@ function Volume({
 }
 
 export function Workbench() {
-  const dialog = useRef<HTMLDialogElement>(null);
-  const [expanded, setExpanded] = useState(false);
-  const [portrait, setPortrait] = useState(false);
-  useEffect(() => {
-    if (!expanded) return;
-    const narrow = matchMedia("(max-aspect-ratio: 4/5)");
-    const layout = () => setPortrait(narrow.matches);
-    layout();
-    narrow.addEventListener("change", layout);
-    dialog.current?.showModal();
-    return () => narrow.removeEventListener("change", layout);
-  }, [expanded]);
-
   return (
     <div className="instrument">
-      <button
-        className="enlarge"
-        aria-label="הגדלת האיור מהאטום אל עשר הספירות"
-        aria-haspopup="dialog"
-        onClick={() => setExpanded(true)}
-      >
-        <DeskDrawing />
-        <ZoomIn aria-hidden />
-      </button>
-      <dialog
-        className="rk-sheet depths"
-        ref={dialog}
-        onClose={() => setExpanded(false)}
-        aria-label="במעמקי החומר"
-        onClick={(e) => {
-          if (e.target === e.currentTarget) dialog.current?.close();
-        }}
-      >
-        <button
-          className="rk-close"
-          aria-label="סגירה"
-          onClick={() => dialog.current?.close()}
-        >
-          <X />
-        </button>
-        {expanded && (
-          <svg
-            role="img"
-            aria-label={depthsDescription}
-            viewBox={portrait ? "0 -8 365 851" : "0 -12 640 462"}
-          >
-            <Depths portrait={portrait} />
-          </svg>
-        )}
-        <p>
-          במעמקי החומר נפגשים הרוחני שבגשמי והגשמי שברוחני בהופעת עשר הספירות.
-        </p>
-      </dialog>
+      <DeskDrawing />
     </div>
   );
 }

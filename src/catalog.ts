@@ -4,6 +4,8 @@ import {
   type Resource,
 } from "@rabbi-kit/react";
 
+import { campusFilm, edition as published } from "./edition";
+
 export interface Edition extends KitEdition {
   bioHref: string;
   chapters: { title: string; pages: [string, string] }[];
@@ -12,7 +14,7 @@ export interface Edition extends KitEdition {
 
 export const edition: Edition = {
   searchPlaceholder: "נושא, מסכת או שם מאמר",
-  theme: "study",
+  ...published,
   features: ["balak"],
   chapters: [
     { title: "בבא בתרא", pages: ["synagogue", "protection"] },
@@ -20,26 +22,19 @@ export const edition: Edition = {
     { title: "ימים נוראים", pages: ["rosh-hashanah", "confession"] },
     { title: "חנוכה", pages: ["eighth-candle", "hanukkah-5787"] },
   ],
-  campusFilm: {
-    id: "campus",
-    title: "בית המדרש במכון לב",
-    format: "watch",
-    href: "https://www.youtube.com/watch?v=5_2G7LjbjgM",
-    source: "המרכז האקדמי לב",
-  },
+  campusFilm,
   reflection: {
     sourceLabel: "על פי סקירת הרב יואל קטן לספר ״הגיון לבב״ ↗",
     reference: "פרשת בלק, במדבר כ״ג, כ״א",
     text: "״לֹא הִבִּיט אָוֶן בְּיַעֲקֹב״. רש״י מפרש שהקב״ה אינו מדקדק בחטאיהם של ישראל. אם כך, שואל הרב בר חיים, מה שבח יש כאן לישראל? בלעם, שכל דרכו לחפש במה לקטרג, נאלץ להודות שהקב״ה בחר להביט בישראל כאב רחמן המביט בבנו.",
   },
-  book: "הגיון לבב",
   bioHref:
     "https://www.machonso.org/hamaayan/?gilayon=38&id=1169#:~:text=מאורות%20נתן",
   rabbi: rabbiSchema.parse({
-    id: "barhaim",
-    name: "הרב נתן שמעון בר חיים",
-    location: "מכון לב, ירושלים",
-    bio: "שורשיו של הרב נתן שמעון בר חיים בעולם החסידות. במשך עשרות שנים עמד בראש בית המדרש במכון לב בירושלים, שם העמיד תלמידי חכמים ששילבו את הלימוד בבית המדרש בעשייה מדעית ומקצועית בישראל. את עיוניו בפרשות השבוע ובמועדים כינס בספרי ״הגיון לבב״ ואת חידושיו בגמרא ובהלכה בספר ״מאורות נתן״.",
+    ...published.rabbi,
+    bio:
+      published.rabbi.bio +
+      " את עיוניו בפרשות השבוע ובמועדים כינס בספרי ״הגיון לבב״ ואת חידושיו בגמרא ובהלכה בספר ״מאורות נתן״.",
     resources: [
       {
         id: "balak",
