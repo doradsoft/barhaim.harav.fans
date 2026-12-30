@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { edition } from "../src/catalog";
+import { edition } from "../src/edition";
 import { Website } from "../src/website";
 
 export const metadata: Metadata = {

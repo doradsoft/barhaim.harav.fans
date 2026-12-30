@@ -1,5 +1,5 @@
 import { Cover } from "@rabbi-kit/react";
-import { edition } from "../../src/catalog";
+import { edition } from "../../src/edition";
 import { CoverArt, CoverSeal } from "../../src/cover";
 
 export const metadata = { robots: { index: false, follow: false } };

@@ -44,26 +44,40 @@ for (const [, image] of body.matchAll(/\/figures\/([\w.-]+)/g))
   assert.equal(image, portrait);
 const main = body.match(/<main\b[^>]*>[\s\S]*?<\/main>/)?.[0];
 assert(main, "Missing main content");
-for (const id of ["library", "about", "desk"]) {
-  assert(main.includes('id="' + id + '"'), "Missing section " + id);
-  assert(body.includes('href="#' + id + '"'), "Missing navigation to " + id);
-}
+assert.match(body, /class="signature" aria-label="הגיון לבב"/);
+assert.match(main, /class="switch"/);
+assert.match(main, /class="campus-link"/);
+assert.match(main, /href="https:\/\/www.youtube.com\/watch\?v=5_2G7LjbjgM"/);
+assert.match(main, /class="bookmark"/);
+assert.match(main, /class="instrument"/);
+assert.match(main, /class="electron"/);
 assert.equal(main.match(/class="channel-light"/g)?.length, 22);
 assert.equal(main.match(/class="sefirah-glow"/g)?.length, 10);
-assert.match(main, /class="study-reader"/);
-assert.match(main, /class="bookmark"/);
-assert.match(main, /class="campus-link"/);
-assert.match(main, /class="scene-link book-link"/);
-const search =
-  body.match(/<dialog\b[^>]*rk-search[^>]*>[\s\S]*?<\/dialog>/)?.[0] ?? "";
-assert.match(search, /<input\b[^>]*type="search"/);
-const resources = [...search.matchAll(/<a\b[^>]*\shref="([^"]+)"/g)];
-assert(resources.length, "Empty catalog");
-for (const [, url] of resources)
+assert.match(main, /id="desk"/);
+assert.match(body, /href="#desk"/);
+assert.doesNotMatch(
+  body,
+  /<input\b|<article\b|<iframe\b|rk-search|lucide-zoom-in|class="enlarge"/,
+);
+assert.doesNotMatch(main, /הגיון לבב/);
+const links = [...body.matchAll(/<a\b[^>]*\shref="([^"]+)"/g)];
+for (const [, url] of links)
   assert(
-    main.includes('href="' + url + '"'),
-    "Only available in search: " + url,
+    ["#top", "#desk", "https://www.youtube.com/watch?v=5_2G7LjbjgM"].includes(
+      url,
+    ),
+    "Unpublished link: " + url,
   );
+
+// A client import can leak the catalog even if React never displays it.
+for (const file of readdirSync(root, { recursive: true })) {
+  if (!/\.(?:html|txt|js|css|json)$/.test(file)) continue;
+  assert.doesNotMatch(
+    read(file),
+    /#(?:library|about)\b|book-link|study-reader|הגדלת האיור|לקריאה מתוך הגיון לבב|מה ראה בלעם|מאורות נתן|asif\.co\.il|machonso\.org|inn\.co\.il\/news\/301529|hanukkah-5787|uLP0ruyX1xQ|7auYaKA_6FA|DOSW2oXg2j8|Q05a23oI7YY/,
+    "Unpublished material in " + file,
+  );
+}
 
 const cover = page("cover/index.html");
 assert.match(cover, /<main class="rk spread" dir="rtl">\s*<a class="cover" /);

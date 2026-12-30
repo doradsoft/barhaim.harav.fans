@@ -274,16 +274,12 @@ function Proton({ id }: { id: string }) {
   );
 }
 
-export function Depths({ portrait = false }: { portrait?: boolean }) {
-  const atom: Lens = portrait ? [123, 99, 21] : [424, 104, 21];
-  const nucleus: Lens = portrait ? [270, 225, 67] : [556, 217, 67];
-  const proton: Lens = portrait ? [118, 368, 70] : [467, 359, 70];
-  const quark: Lens = [
-    proton[0] - (portrait ? 0 : 32),
-    proton[1] + (portrait ? 32 : 0),
-    22,
-  ];
-  const magnified: Lens = portrait ? [182, 661, 163] : [177, 218, 163];
+export function Depths() {
+  const atom: Lens = [424, 104, 21];
+  const nucleus: Lens = [556, 217, 67];
+  const proton: Lens = [467, 359, 70];
+  const quark: Lens = [proton[0] - 32, proton[1], 22];
+  const magnified: Lens = [177, 218, 163];
   const id = useId();
   const colors = [
     ["pearl", "#fffdd1", "#b5d0ce", "#668598"],
@@ -325,27 +321,16 @@ export function Depths({ portrait = false }: { portrait?: boolean }) {
         </radialGradient>
       </defs>
       <g fill="#f9ce77">
-        {(portrait
-          ? [
-              [285, 49],
-              [39, 248],
-              [321, 371],
-              [42, 476],
-              [308, 506],
-              [35, 804],
-              [329, 815],
-            ]
-          : [
-              [30, 80],
-              [287, 27],
-              [605, 68],
-              [599, 336],
-              [362, 403],
-              [49, 363],
-              [217, 20],
-              [320, 113],
-            ]
-        ).map(([x, y], i) => (
+        {[
+          [30, 80],
+          [287, 27],
+          [605, 68],
+          [599, 336],
+          [362, 403],
+          [49, 363],
+          [217, 20],
+          [320, 113],
+        ].map(([x, y], i) => (
           <path
             key={i}
             transform={`translate(${x} ${y}) scale(${i % 3 === 0 ? 0.67 : 1})`}
@@ -378,9 +363,7 @@ export function Depths({ portrait = false }: { portrait?: boolean }) {
         stroke="#fff0af"
         strokeWidth="2"
       />
-      <g
-        transform={`translate(${proton[0]} ${proton[1]}) rotate(${portrait ? -90 : 0})`}
-      >
+      <g transform={`translate(${proton[0]} ${proton[1]})`}>
         <Proton id={id} />
       </g>
       <Magnification from={quark} to={magnified} />
